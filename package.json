@@ -12,7 +12,7 @@
     "start": "next start",
     "contributions:update": "node scripts/update-github-contributions.mjs",
     "lint": "biome check",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "format": "biome format --write",
     "test:smoke": "node scripts/smoke-test.mjs",
     "security:audit": "node .github/automation/audit.cjs",

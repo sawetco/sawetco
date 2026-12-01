@@ -5,7 +5,7 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const { createHash } = require("node:crypto");
-const { checkFiles } = require("./security-backports.cjs");
+const { checkFiles, verify } = require("./security-backports.cjs");
 const data = require("./security-backports.json");
 test("backports detach hardlinks, reject tampering and reject unknown source versions", () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "backport-regression-"));
@@ -53,6 +53,23 @@ test("backports detach hardlinks, reject tampering and reject unknown source ver
     assert.throws(() => checkFiles({ ...item, directory: root }, true, root));
   } finally {
     delete data.packages["minimatch@0.0.0-regression"];
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("an upstream-fixed install succeeds without a backport", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "backport-upstream-"));
+  const directory = path.join(root, "node_modules/minimatch");
+  try {
+    assert.throws(() => verify(root), /No installed minimatch\/glob copies/);
+    fs.mkdirSync(directory, { recursive: true });
+    fs.writeFileSync(
+      path.join(directory, "package.json"),
+      JSON.stringify({ name: "minimatch", version: "11.0.5" }),
+    );
+    assert.equal(verify(root, true).copies, 0);
+    assert.equal(verify(root).copies, 0);
+  } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }
 });
