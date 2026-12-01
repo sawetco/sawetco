@@ -219,6 +219,14 @@ try {
         (day) => Number.isSafeInteger(day.count) && day.count >= 0,
       ),
     );
+    const statsImage = await request("/api/contributions/stats.svg");
+    assert.match(statsImage.headers.get("content-type"), /^image\/svg\+xml/);
+    assert.equal(
+      statsImage.headers.get("cross-origin-resource-policy"),
+      "cross-origin",
+    );
+    assert.equal(statsImage.headers.get("x-robots-tag"), "noindex");
+    assert.match(await statsImage.text(), /^<svg\b.+?role="img"/);
   }
   console.log(`${name}: production HTTP, assets and API smoke checks passed.`);
 } finally {

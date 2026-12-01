@@ -93,23 +93,14 @@ module.exports = async ({ github, context, core, appGithub }) => {
     const release =
       ["github-actions[bot]", appLogin].includes(pr.user.login) &&
       pr.head.ref === "automation/release";
-    const contributions =
-      repo === "sawetco" &&
-      ["github-actions[bot]", appLogin].includes(pr.user.login) &&
-      pr.head.ref === "automation/contributions";
-    if (pr.user.login !== "dependabot[bot]" && !release && !contributions)
-      continue;
+    if (pr.user.login !== "dependabot[bot]" && !release) continue;
     const files = await github.paginate(api.pulls.listFiles, {
       owner,
       repo,
       pull_number: pr.number,
       per_page: 100,
     });
-    if (
-      (release && !pr.labels.some((l) => l.name === "automation:release")) ||
-      (contributions &&
-        !pr.labels.some((l) => l.name === "automation:contributions"))
-    )
+    if (release && !pr.labels.some((l) => l.name === "automation:release"))
       continue;
     const comparison = (
       await api.repos.compareCommitsWithBasehead({
@@ -126,17 +117,7 @@ module.exports = async ({ github, context, core, appGithub }) => {
       continue;
     }
     let safe = true;
-    if (contributions) {
-      safe =
-        files.length > 0 &&
-        files.every((f) =>
-          [
-            "data/github-contributions.json",
-            ".github/readme-stats.svg",
-          ].includes(f.filename),
-        ) &&
-        pr.labels.some((l) => l.name === "automation:contributions");
-    } else if (release) {
+    if (release) {
       safe =
         files.length > 0 &&
         files.every((f) => config.releaseFiles?.includes(f.filename)) &&
@@ -234,7 +215,7 @@ module.exports = async ({ github, context, core, appGithub }) => {
       );
       continue;
     }
-    candidates.push({ pr, comparison, release, contributions });
+    candidates.push({ pr, comparison, release });
   }
   // Observe every eligible head before mutating any branch. A running queue head
   // must not cause another PR to be rebased on the next completion event.
@@ -286,15 +267,7 @@ module.exports = async ({ github, context, core, appGithub }) => {
   const plan = queuePlan(selected, config.requiredChecks);
   let updateAttempted = false;
   for (const candidate of plan.ordered) {
-    const {
-      pr,
-      comparison,
-      release,
-      contributions,
-      checks,
-      status,
-      observedAt,
-    } = candidate;
+    const { pr, comparison, release, checks, status, observedAt } = candidate;
     if (pr.mergeable === false) {
       attention.push(`- [#${pr.number}](${pr.html_url}): merge conflict.`);
       continue;
@@ -415,7 +388,7 @@ module.exports = async ({ github, context, core, appGithub }) => {
         `Merged tested ${release ? "release" : "dependency"} PR #${pr.number}.`,
       );
       // GITHUB_TOKEN merges do not trigger push workflows. Dispatch source-only checks explicitly for the actual merge commit.
-      if (!contributions) await dispatch(config.qualityWorkflow, defaultBranch);
+      await dispatch(config.qualityWorkflow, defaultBranch);
       if (config.securityWorkflow)
         await dispatch(config.securityWorkflow, defaultBranch);
       for (const workflow of config.supplementalWorkflows || [])
