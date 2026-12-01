@@ -1,7 +1,7 @@
 "use client";
 
 import { Mail } from "lucide-react";
-import { type MouseEvent, type ReactNode, useRef, useState } from "react";
+import { type MouseEvent, useRef, useState } from "react";
 import { GitHubIcon, LinkedInIcon } from "@/components/icons";
 import { buttonVariants } from "@/components/ui/button";
 import {
@@ -38,7 +38,7 @@ const socialLinks = [
 
 type SocialId = (typeof socialLinks)[number]["id"];
 
-export function HeaderLinks({ children }: { children: ReactNode }) {
+export function HeaderLinks() {
   const touchPress = useRef<SocialId | null>(null);
   const [tooltip, setTooltip] = useState<{ id: SocialId; touch: boolean }>();
 
@@ -57,8 +57,11 @@ export function HeaderLinks({ children }: { children: ReactNode }) {
   }
 
   return (
-    <nav aria-label="Özgeçmiş ve sosyal bağlantılar" className="header-links">
-      {children}
+    <nav
+      aria-label="Sosyal bağlantılar"
+      className="header-links"
+      data-enter="intro"
+    >
       {socialLinks.map(({ id, label, href, icon: Icon, external }) => (
         <Tooltip
           disableHoverablePopup

@@ -59,6 +59,7 @@ const frameSources = [
 const contentSecurityPolicy = [
   "default-src 'self'",
   scriptSources,
+  "script-src-attr 'none'",
   "style-src 'self' 'unsafe-inline'",
   imageSources,
   "font-src 'self' data:",

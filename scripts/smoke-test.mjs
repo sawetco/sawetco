@@ -124,6 +124,10 @@ try {
     assert.ok((await valid.json()).revalidated.includes("content:blog"));
   } else {
     assert.match(homeHtml, /<title>sawet - full stack developer<\/title>/);
+    assert.match(
+      home.headers.get("content-security-policy") ?? "",
+      /(?:^|; )script-src-attr 'none'(?:;|$)/,
+    );
     assert.match(homeHtml, /name="robots" content="index, follow"/);
     assert.match(homeHtml, /rel="canonical" href="https:\/\/sawet\.co\/?"/);
     assert.match(
