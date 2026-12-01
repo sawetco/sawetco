@@ -74,7 +74,7 @@ test("all changed actions checked; cache reused across files", async () => {
 test("source injection and repository substitution rejected", async () => {
   const v = verifier("v1.2.3", "v1.3.0");
   assert.equal(
-    await v.fn(workflow(a), workflow(b) + "      - run: evil\n"),
+    await v.fn(workflow(a), `${workflow(b)}      - run: evil\n`),
     false,
   );
   assert.equal(await v.fn(workflow(a), workflow(b, "evil/example")), false);
@@ -220,7 +220,7 @@ test("normal multiline run script does not block a legitimate Action update", as
 });
 test("multiline quoted scalar content fails closed", async () => {
   const v = verifier("v1.2.3", "v1.2.4");
-  const before = `run: "echo\n  uses: actions/example@${a}\n"\n` + workflow(a);
+  const before = `run: "echo\n  uses: actions/example@${a}\n"\n${workflow(a)}`;
   assert.equal(await v.fn(before, before.replaceAll(a, b)), false);
 });
 test("uses-looking environment and flow-map values are not Actions", async () => {

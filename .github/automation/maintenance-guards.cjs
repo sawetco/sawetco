@@ -63,7 +63,7 @@ function actionVerifier(github) {
           const quoted = /:[ \t]*(["'])(.*)$/.exec(line);
           if (
             quoted &&
-            !new RegExp(quoted[1] + "[ \\t]*(?:#.*)?$").test(quoted[2])
+            !new RegExp(`${quoted[1]}[ \\t]*(?:#.*)?$`).test(quoted[2])
           )
             throw new Error("Multiline quoted YAML needs manual review");
           const entry = /^([ \t]*)(- )?([A-Za-z_][\w-]*):(?:[ \t]|$)/.exec(

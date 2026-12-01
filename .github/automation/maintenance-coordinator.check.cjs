@@ -445,7 +445,7 @@ async function queueFixture({
     ...original,
     number,
     head: { ...original.head, sha: `head-${number}` },
-    mergeable: number === 8 && conflict ? false : true,
+    mergeable: !(number === 8 && conflict),
   }));
   f.rest.pulls.list = async () => ({ data: prs });
   f.rest.pulls.get = async ({ pull_number }) => ({

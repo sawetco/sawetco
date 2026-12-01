@@ -40,5 +40,5 @@ jobs:
           "$RUNNER_TEMP/gitleaks" dir "$RUNNER_TEMP/source-snapshot" --redact --no-banner
       - name: Scan authored source with local Semgrep rules
         run: |
-          python -m pip install --disable-pip-version-check semgrep==1.182.1
+          python -m pip install --disable-pip-version-check semgrep==1.187.0
           semgrep scan --config .github/security-rules.yml --metrics=off --disable-version-check --error
