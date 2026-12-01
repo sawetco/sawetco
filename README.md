@@ -41,4 +41,4 @@
 
 ### github / istatistikler
 
-<img src="./.github/readme-stats.svg" width="760" alt="github katkı istatistikleri" />
+<img src="https://sawet.co/api/contributions/stats.svg" width="760" alt="github katkı istatistikleri" />

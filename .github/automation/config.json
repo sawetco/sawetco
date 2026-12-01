@@ -8,6 +8,5 @@
   "workflowNames": ["Quality", "Security", "CodeQL"],
   "qualityWorkflow": "quality.yml",
   "securityWorkflow": "security.yml",
-  "monitoredWorkflows": ["GitHub katk\u0131lar\u0131n\u0131 g\u00fcncelle"],
   "supplementalWorkflows": ["codeql.yml"]
 }

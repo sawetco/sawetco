@@ -9,7 +9,7 @@ const expression = workflow
   .slice(8);
 // Keep the static truth-table model bound to the exact shipped workflow expression.
 const expectedExpression =
-  "(github.event_name != 'pull_request_target' || github.event.pull_request.user.login == 'dependabot[bot]' || github.event.pull_request.user.login == 'github-actions[bot]' || github.event.pull_request.user.login == format('{0}[bot]', vars.MAINTENANCE_APP_SLUG)) && (github.event.action != 'labeled' || github.event.label.name == 'automation:release' || github.event.label.name == 'automation:contributions')";
+  "(github.event_name != 'pull_request_target' || github.event.pull_request.user.login == 'dependabot[bot]' || github.event.pull_request.user.login == 'github-actions[bot]' || github.event.pull_request.user.login == format('{0}[bot]', vars.MAINTENANCE_APP_SLUG)) && (github.event.action != 'labeled' || github.event.label.name == 'automation:release')";
 test("workflow guard matches the audited static model", () =>
   assert.equal(expression, expectedExpression));
 function guard(github, vars, format) {
@@ -20,8 +20,7 @@ function guard(github, vars, format) {
       github.event.pull_request.user.login ===
         format("{0}[bot]", vars.MAINTENANCE_APP_SLUG)) &&
     (github.event.action !== "labeled" ||
-      github.event.label.name === "automation:release" ||
-      github.event.label.name === "automation:contributions")
+      github.event.label.name === "automation:release")
   );
 }
 function allowed(
@@ -47,13 +46,17 @@ function allowed(
 for (const action of ["opened", "synchronize", "reopened", "ready_for_review"])
   test(`trusted ${action} retained`, () =>
     assert.equal(allowed("pull_request_target", action), true));
-test("unrelated label avoids runner, release/contributions labels retained", () => {
-  assert.equal(allowed("pull_request_target", "labeled"), false);
-  for (const label of ["automation:release", "automation:contributions"])
+test("only the release label starts the runner", () => {
+  for (const label of [
+    "unrelated",
+    "automation:contributions",
+    "automation:release",
+  ]) {
     assert.equal(
       allowed("pull_request_target", "labeled", "maint[bot]", label),
-      true,
+      label === "automation:release",
     );
+  }
 });
 test("untrusted source cannot use a matching label", () =>
   assert.equal(

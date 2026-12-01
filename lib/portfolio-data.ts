@@ -18,7 +18,7 @@ export interface ContributionSnapshot {
 }
 
 const TIME_ZONE = "Europe/Istanbul";
-const CONTRIBUTION_WINDOW_DAYS = 365;
+export const CONTRIBUTION_WINDOW_DAYS = 365;
 const MAX_TIME_ZONE_DAY_LENGTH_MS = 30 * 60 * 60 * 1000;
 const TIME_ZONE_SEARCH_STEP_MS = 6 * 60 * 60 * 1000;
 const dateFormatters = new Map<string, Intl.DateTimeFormat>();

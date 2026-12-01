@@ -129,6 +129,7 @@ const noIndexHeader = { key: "X-Robots-Tag", value: "noindex" };
 const nextConfig: NextConfig = {
   agentRules: false,
   cacheComponents: true,
+  partialPrefetching: true,
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [75, 92],
@@ -176,6 +177,10 @@ const nextConfig: NextConfig = {
       ].map((source) => ({ source, headers: [noIndexHeader] })),
       {
         source: "/opengraph-image",
+        headers: crossOriginImageHeaders,
+      },
+      {
+        source: "/api/contributions/stats.svg",
         headers: crossOriginImageHeaders,
       },
       {

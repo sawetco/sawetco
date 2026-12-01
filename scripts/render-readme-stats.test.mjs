@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { calculateStats, renderStatsSvg } from "./render-readme-stats.mjs";
+import { calculateStats, renderStatsSvg } from "../lib/contribution-stats.mjs";
 
 function fixture(counts) {
   const start = Date.UTC(2026, 0, 1);

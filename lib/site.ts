@@ -4,7 +4,7 @@ export const siteConfig = {
   role: "Full Stack Developer",
   title: "sawet - full stack developer",
   description:
-    "Samet Dönmez (sawet), Full Stack Developer. Next.js, React ve TypeScript ile geliştirdiği projeler, iş deneyimi ve özgeçmişi.",
+    "ben samet dönmez. 2018’den bu yana web siteleri, uygulamalar ve e-ticaret sistemleri geliştiriyorum. burada projelerimi ve özgeçmişimi paylaşıyorum.",
   intro:
     "2018’den bu yana web geliştirme, e-ticaret sistemleri ve dijital altyapı yönetimi alanlarında çalışıyorum. Analiz aşamasından yayına kadar uçtan uca proje süreçlerinde yer alıyor; performanslı, ölçeklenebilir ve sürdürülebilir web çözümleri geliştiriyorum.",
   introContinuation: [
