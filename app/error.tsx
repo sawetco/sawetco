@@ -17,11 +17,11 @@ export default function ErrorBoundary({
 
   return (
     <ErrorState
-      title="Hata"
-      description="Sayfa şu anda yüklenemedi. Yeniden deneyebilir veya ana sayfaya dönebilirsiniz."
+      title="Sayfa yüklenemedi"
+      description="Yeniden deneyebilir veya ana sayfaya dönebilirsiniz."
       action={
-        <Button type="button" onClick={() => unstable_retry()}>
-          Yeniden Dene
+        <Button type="button" variant="link" onClick={() => unstable_retry()}>
+          Yeniden dene
         </Button>
       }
     />

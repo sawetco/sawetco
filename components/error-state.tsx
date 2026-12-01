@@ -9,7 +9,7 @@ interface ErrorStateProps {
 
 export function ErrorState({ title, description, action }: ErrorStateProps) {
   return (
-    <div className="grid min-h-svh place-items-center p-6">
+    <main className="grid min-h-svh place-items-center p-6">
       <div className="w-full max-w-110 text-center">
         <h1 className="m-0 text-3xl leading-none font-medium tracking-tight sm:text-4xl">
           {title}
@@ -19,11 +19,11 @@ export function ErrorState({ title, description, action }: ErrorStateProps) {
         </p>
         <div className="mt-7 flex items-center justify-center gap-2">
           {action}
-          <Link className={buttonVariants({ variant: "outline" })} href="/">
-            Ana Sayfa
+          <Link className={buttonVariants({ variant: "link" })} href="/">
+            Ana sayfa
           </Link>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

@@ -74,7 +74,8 @@ try {
   }
   assert.ok(ready, `Production server did not become ready: ${logs}`);
   const home = await request("/");
-  assert.match(await home.text(), /<title>.+?<\/title>/);
+  const homeHtml = await home.text();
+  assert.match(homeHtml, /<title>.+?<\/title>/);
   for (const path of isAzra
     ? [
         "/hakkinda",
@@ -86,17 +87,12 @@ try {
         "/robots.txt",
         "/sitemap.xml",
       ]
-    : [
-        "/robots.txt",
-        "/sitemap.xml",
-        "/manifest.webmanifest",
-        "/opengraph-image",
-      ]) {
+    : ["/robots.txt", "/sitemap.xml", "/manifest.webmanifest", "/pars.png"]) {
     await request(path);
   }
   const imagePath = isAzra
     ? "/images/products/katlanir-cam-balkon.webp"
-    : "/images/samet.png";
+    : "/images/samet.webp";
   const image = await request(
     `/_next/image?url=${encodeURIComponent(imagePath)}&w=640&q=75`,
   );
@@ -127,6 +123,94 @@ try {
     });
     assert.ok((await valid.json()).revalidated.includes("content:blog"));
   } else {
+    assert.match(homeHtml, /<title>sawet - full stack developer<\/title>/);
+    assert.match(homeHtml, /name="robots" content="index, follow"/);
+    assert.match(homeHtml, /rel="canonical" href="https:\/\/sawet\.co\/?"/);
+    assert.match(
+      homeHtml,
+      /property="og:image" content="https:\/\/sawet\.co\/opengraph-image(?:\?[^"]*)?"/,
+    );
+    const openGraph = await request("/opengraph-image");
+    assert.match(openGraph.headers.get("content-type"), /^image\/png/);
+    const openGraphBytes = Buffer.from(await openGraph.arrayBuffer());
+    assert.equal(openGraphBytes.readUInt32BE(16), 1200);
+    assert.equal(openGraphBytes.readUInt32BE(20), 630);
+    assert.match(homeHtml, /<a\b[^>]*href="\/cv"/);
+    assert.match(homeHtml, /href="https:\/\/cal\.com\/sawet"/);
+    assert.match(homeHtml, /"@type":"WebSite"/);
+    const notFound = await request("/sayfa-mevcut-degil", 404);
+    const notFoundHtml = await notFound.text();
+    assert.match(notFoundHtml, /name="robots" content="noindex"/);
+    assert.doesNotMatch(notFoundHtml, /<link rel="canonical"/);
+    await request("/ozgecmis", 404);
+    const resume = await request("/cv");
+    const resumeHtml = await resume.text();
+    assert.match(resumeHtml, /<title>sawet - cv<\/title>/);
+    assert.match(resumeHtml, /name="robots" content="noindex, follow"/);
+    assert.equal(resume.headers.get("x-robots-tag"), "noindex");
+    assert.match(resumeHtml, /rel="canonical" href="https:\/\/sawet\.co\/cv"/);
+    assert.match(
+      resumeHtml,
+      /property="og:url" content="https:\/\/sawet\.co\/cv"/,
+    );
+    assert.match(resumeHtml, /"@type":"ProfilePage"/);
+    assert.match(resumeHtml, /class="portfolio-page"/);
+    assert.match(resumeHtml, /Anadolu Üniversitesi/);
+    assert.match(resumeHtml, /\bPostgreSQL\b/);
+    assert.match(
+      resume.headers.get("link") ?? "",
+      /<\/cv\.md>; rel="alternate"; type="text\/markdown"/,
+    );
+
+    const resumePdf = await request("/ozgecmis.pdf");
+    assert.match(resumePdf.headers.get("content-type"), /^application\/pdf/);
+    assert.equal(resumePdf.headers.get("x-robots-tag"), "noindex");
+    assert.match(
+      resumePdf.headers.get("link") ?? "",
+      /<https:\/\/sawet\.co\/cv>; rel="canonical"/,
+    );
+    const resumeBytes = Buffer.from(await resumePdf.arrayBuffer());
+    assert.equal(resumeBytes.subarray(0, 5).toString(), "%PDF-");
+
+    const markdown = await request("/index.md");
+    assert.match(markdown.headers.get("content-type"), /^text\/markdown/);
+    assert.equal(markdown.headers.get("x-robots-tag"), "noindex");
+    const markdownText = await markdown.text();
+    assert.match(markdownText, /^# sawet - full stack developer\n/);
+    assert.match(markdownText, /Modern web projelerinde kullanıcı deneyimi/);
+    assert.match(markdownText, /Anadolu Üniversitesi/);
+    assert.match(markdownText, /Veri Bilimi Bölümünü tamamladım/);
+    assert.match(markdownText, /Aklınızdaki projeyi gerçeğe dönüştürelim\./);
+    assert.match(markdownText, /\(https:\/\/sawet\.co\/cv\)/);
+    assert.match(
+      markdown.headers.get("link") ?? "",
+      /<https:\/\/sawet\.co\/>; rel="canonical"/,
+    );
+    assert.match(
+      home.headers.get("link") ?? "",
+      /<\/index\.md>; rel="alternate"; type="text\/markdown"/,
+    );
+    assert.match(
+      home.headers.get("link") ?? "",
+      /<\/llms\.txt>; rel="describedby"/,
+    );
+    const resumeMarkdown = await request("/cv.md");
+    assert.match(resumeMarkdown.headers.get("content-type"), /^text\/markdown/);
+    assert.equal(resumeMarkdown.headers.get("x-robots-tag"), "noindex");
+    assert.match(
+      resumeMarkdown.headers.get("link") ?? "",
+      /<https:\/\/sawet\.co\/cv>; rel="canonical"/,
+    );
+    assert.match(await resumeMarkdown.text(), /\bPostgreSQL\b/);
+    const llms = await request("/llms.txt");
+    assert.equal(llms.headers.get("x-robots-tag"), "noindex");
+    const guide = await llms.text();
+    assert.match(guide, /https:\/\/sawet\.co\/index\.md/);
+    assert.match(guide, /https:\/\/sawet\.co\/cv\.md/);
+    const sitemap = await (await request("/sitemap.xml")).text();
+    assert.deepEqual(sitemap.match(/<loc>[^<]+<\/loc>/g), [
+      "<loc>https://sawet.co/</loc>",
+    ]);
     const data = await (await request("/api/contributions")).json();
     assert.equal(data.account, "sawetco");
     assert.equal(data.days.length, 365);

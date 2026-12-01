@@ -2,15 +2,14 @@ import type { Metadata } from "next";
 import { ErrorState } from "@/components/error-state";
 
 export const metadata: Metadata = {
-  title: "404",
-  robots: { index: false, follow: false },
+  title: "Sayfa bulunamadı",
 };
 
 export default function NotFound() {
   return (
     <ErrorState
-      title="404"
-      description="Aradığınız bağlantı taşınmış, silinmiş veya hiç var olmamış olabilir."
+      title="Sayfa bulunamadı"
+      description="Bağlantıyı kontrol edin veya ana sayfaya dönün."
     />
   );
 }
