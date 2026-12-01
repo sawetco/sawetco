@@ -21,6 +21,7 @@ const TIME_ZONE = "Europe/Istanbul";
 const CONTRIBUTION_WINDOW_DAYS = 365;
 const MAX_TIME_ZONE_DAY_LENGTH_MS = 30 * 60 * 60 * 1000;
 const TIME_ZONE_SEARCH_STEP_MS = 6 * 60 * 60 * 1000;
+const dateFormatters = new Map<string, Intl.DateTimeFormat>();
 
 function isContributionLevel(value: number): value is ContributionLevel {
   return Number.isInteger(value) && value >= 0 && value <= 4;
@@ -36,12 +37,17 @@ export function getDateInTimeZone(
   date = new Date(),
   timeZone = TIME_ZONE,
 ): string {
-  const parts = new Intl.DateTimeFormat("en-CA", {
-    timeZone,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).formatToParts(date);
+  let formatter = dateFormatters.get(timeZone);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat("en-CA", {
+      timeZone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    });
+    dateFormatters.set(timeZone, formatter);
+  }
+  const parts = formatter.formatToParts(date);
   const values = Object.fromEntries(
     parts.map((part) => [part.type, part.value]),
   );
@@ -133,9 +139,13 @@ export function getContributionWindow(
   endDate: string,
   currentSnapshot: ContributionSnapshot = contributionSnapshot,
 ) {
-  const effectiveEndDate =
-    endDate < currentSnapshot.endDate ? currentSnapshot.endDate : endDate;
-  const startDate = addDays(effectiveEndDate, -(CONTRIBUTION_WINDOW_DAYS - 1));
+  if (endDate <= currentSnapshot.endDate) {
+    return {
+      days: currentSnapshot.days,
+      total: currentSnapshot.days.reduce((sum, day) => sum + day.count, 0),
+    };
+  }
+  const startDate = addDays(endDate, -(CONTRIBUTION_WINDOW_DAYS - 1));
   const contributionByDate = new Map(
     currentSnapshot.days.map((day) => [day.date, day]),
   );

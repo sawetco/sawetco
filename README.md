@@ -2,9 +2,15 @@
 
 **full stack developer**
 
-web'de bir şeyler tasarlıyor ve geliştiriyorum · google yzta 2026 kaggle datathon #1 <a href="https://github.com/sawetco/yzta-datathon-2026">↗</a>
+2018’den bu yana web geliştirme, e-ticaret sistemleri ve dijital altyapı yönetimi alanlarında çalışıyorum. Analiz aşamasından yayına kadar uçtan uca proje süreçlerinde yer alıyor; performanslı, ölçeklenebilir ve sürdürülebilir web çözümleri geliştiriyorum.
 
-<sub><a href="https://sawet.co">sawet.co</a> · <a href="https://www.linkedin.com/in/sawet">linkedin</a> · <a href="mailto:ben@sawet.co">e-posta</a></sub>
+<p>google yzta 2026 kaggle datathon #1 <a href="https://github.com/sawetco/yzta-datathon-2026">↗</a></p>
+
+[![web](https://img.shields.io/badge/web-495057?style=flat)](https://sawet.co)
+[![linkedin](https://img.shields.io/badge/linkedin-495057?style=flat)](https://www.linkedin.com/in/sawet)
+[![e-posta](https://img.shields.io/badge/e--posta-495057?style=flat)](mailto:ben@sawet.co)
+[![cv](https://img.shields.io/badge/cv-495057?style=flat)](https://sawet.co/cv)
+[![cal](https://img.shields.io/badge/cal-495057?style=flat)](https://cal.com/sawet)
 
 ### teknolojiler / araçlar
 
@@ -31,7 +37,7 @@ web'de bir şeyler tasarlıyor ve geliştiriyorum · google yzta 2026 kaggle dat
   <img src="https://cdn.simpleicons.org/mysql/737373/C4C4C4" width="25" height="25" alt="MySQL" title="MySQL" />
 </p>
 
-<sub>projeler / <a href="https://esme.bel.tr">esme.bel.tr</a> · <a href="https://calculatr.app">calculatr.app</a> · <a href="https://rdronline.tr">rdronline.tr</a> · <a href="https://wordpress.org/plugins/paper-to-quiz/">paper to quiz</a></sub>
+<sub>projeler / <a href="https://esme.bel.tr">esme.bel.tr</a> · <a href="https://calculatr.app">calculatr.app</a> · <a href="https://rdronline.tr">rdronline.tr</a> · <a href="https://gtaonline.tr">gtaonline.tr</a> · <a href="https://wordpress.org/plugins/paper-to-quiz/">paper to quiz</a></sub>
 
 ### github / istatistikler
 

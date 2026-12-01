@@ -1,8 +1,7 @@
 import { GoogleTagManager } from "@next/third-parties/google";
-import { GeistMono } from "geist/font/mono";
-import { GeistSans } from "geist/font/sans";
 import type { Metadata, Viewport } from "next";
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { geistMono, geistSans, geistSerif } from "@/app/fonts";
+import { CursorFeedback } from "@/components/cursor-feedback";
 import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import "./globals.css";
@@ -13,11 +12,10 @@ export const metadata: Metadata = {
     default: siteConfig.title,
     template: `%s - ${siteConfig.name}`,
   },
-  description: siteConfig.description,
   applicationName: siteConfig.name,
-  authors: [{ name: "sawet", url: siteConfig.url }],
-  creator: "sawet",
-  publisher: "sawet",
+  authors: [{ name: siteConfig.person, url: siteConfig.url }],
+  creator: siteConfig.person,
+  publisher: siteConfig.name,
   referrer: "origin-when-cross-origin",
   formatDetection: {
     address: false,
@@ -27,44 +25,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     title: siteConfig.name,
-    statusBarStyle: "black-translucent",
-  },
-  alternates: {
-    canonical: "/",
-    languages: { "tr-TR": "/" },
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
-    },
-  },
-  openGraph: {
-    type: "website",
-    locale: "tr_TR",
-    url: "/",
-    siteName: siteConfig.name,
-    title: siteConfig.title,
-    description: siteConfig.description,
-    images: [
-      {
-        url: `${siteConfig.url}/opengraph-image`,
-        width: 1200,
-        height: 630,
-        alt: siteConfig.title,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: siteConfig.title,
-    description: siteConfig.description,
-    images: [`${siteConfig.url}/opengraph-image`],
+    statusBarStyle: "default",
   },
   category: "technology",
 };
@@ -72,6 +33,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   colorScheme: "dark",
   themeColor: "#000000",
+  viewportFit: "cover",
 };
 
 const googleTagManagerId = process.env.NEXT_PUBLIC_GTM_ID?.trim();
@@ -87,15 +49,19 @@ export default function RootLayout({
   return (
     <html
       lang="tr"
-      className={cn("dark antialiased", GeistSans.variable, GeistMono.variable)}
+      className={cn(
+        "dark antialiased",
+        geistSans.variable,
+        geistMono.variable,
+        geistSerif.variable,
+      )}
     >
-      <body>
+      <body id="baslangic">
         {isGoogleTagManagerEnabled && googleTagManagerId ? (
           <GoogleTagManager gtmId={googleTagManagerId} />
         ) : null}
-        <TooltipProvider>
-          <main>{children}</main>
-        </TooltipProvider>
+        {children}
+        <CursorFeedback />
       </body>
     </html>
   );

@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { siteConfig } from "./lib/site";
 
 const isDevelopment = process.env.NODE_ENV === "development";
 const hasGoogleTagManager = /^GTM-[A-Z0-9]+$/.test(
@@ -123,11 +124,14 @@ const crossOriginImageHeaders = securityHeaders.map((header) =>
     : header,
 );
 
+const noIndexHeader = { key: "X-Robots-Tag", value: "noindex" };
+
 const nextConfig: NextConfig = {
   agentRules: false,
   cacheComponents: true,
   images: {
-    qualities: [75, 100],
+    formats: ["image/avif", "image/webp"],
+    qualities: [75, 92],
   },
   async headers() {
     return [
@@ -135,6 +139,41 @@ const nextConfig: NextConfig = {
         source: "/:path*",
         headers: securityHeaders,
       },
+      {
+        source: "/",
+        headers: [
+          {
+            key: "Link",
+            value: `<${siteConfig.markdownPath}>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"`,
+          },
+        ],
+      },
+      {
+        source: siteConfig.resumePath,
+        headers: [
+          noIndexHeader,
+          {
+            key: "Link",
+            value: `<${siteConfig.resumeMarkdownPath}>; rel="alternate"; type="text/markdown", <${siteConfig.resumePdfPath}>; rel="alternate"; type="application/pdf", </llms.txt>; rel="describedby"`,
+          },
+        ],
+      },
+      {
+        source: siteConfig.resumePdfPath,
+        headers: [
+          noIndexHeader,
+          {
+            key: "Link",
+            value: `<${siteConfig.url}${siteConfig.resumePath}>; rel="canonical", </llms.txt>; rel="describedby"`,
+          },
+        ],
+      },
+      ...[
+        siteConfig.markdownPath,
+        siteConfig.resumeMarkdownPath,
+        "/llms.txt",
+        "/api/:path*",
+      ].map((source) => ({ source, headers: [noIndexHeader] })),
       {
         source: "/opengraph-image",
         headers: crossOriginImageHeaders,
@@ -160,7 +199,7 @@ const nextConfig: NextConfig = {
         headers: crossOriginImageHeaders,
       },
       {
-        source: "/images/samet.png",
+        source: "/images/samet.webp",
         headers: crossOriginImageHeaders,
       },
     ];

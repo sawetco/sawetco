@@ -1,7 +1,7 @@
 "use client";
 
-import { GeistSans } from "geist/font/sans";
 import { useEffect } from "react";
+import { geistSans } from "@/app/fonts";
 import { ErrorState } from "@/components/error-state";
 import { Button } from "@/components/ui/button";
 import "./globals.css";
@@ -18,19 +18,21 @@ export default function GlobalError({
   }, [error]);
 
   return (
-    <html lang="tr" className={`dark ${GeistSans.variable}`}>
+    <html lang="tr" className={`dark ${geistSans.variable}`}>
       <body>
-        <main>
-          <ErrorState
-            title="Hata"
-            description="Beklenmedik bir sorun oluştu. Lütfen yeniden deneyin."
-            action={
-              <Button type="button" onClick={() => unstable_retry()}>
-                Yeniden Dene
-              </Button>
-            }
-          />
-        </main>
+        <ErrorState
+          title="Site yüklenemedi"
+          description="Yeniden deneyebilir veya ana sayfaya dönebilirsiniz."
+          action={
+            <Button
+              type="button"
+              variant="link"
+              onClick={() => unstable_retry()}
+            >
+              Yeniden dene
+            </Button>
+          }
+        />
       </body>
     </html>
   );

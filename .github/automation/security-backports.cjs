@@ -219,8 +219,8 @@ async function probe(directory) {
 function verify(root = process.cwd(), apply = false) {
   root = path.resolve(root);
   const allCopies = installed(root);
+  assert(allCopies.length, "No installed minimatch/glob copies found");
   const verified = allCopies.filter(applicable);
-  assert(verified.length, "No installed minimatch/glob copies found");
   for (const item of verified) {
     checkFiles(item, apply, root);
     if (!apply) {
