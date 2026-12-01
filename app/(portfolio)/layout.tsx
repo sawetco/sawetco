@@ -91,8 +91,10 @@ export default function PortfolioLayout({ children }: { children: ReactNode }) {
       >
         <FooterField />
       </footer>
-      <div aria-hidden="true" className="viewport-edge viewport-edge-top" />
-      <div aria-hidden="true" className="viewport-edge viewport-edge-bottom" />
+      <div aria-hidden="true" className="viewport-edges">
+        <div className="viewport-edge viewport-edge-top" />
+        <div className="viewport-edge viewport-edge-bottom" />
+      </div>
     </div>
   );
 }

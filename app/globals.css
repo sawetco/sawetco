@@ -301,8 +301,9 @@
 
 .site-topbar {
   display: grid;
-  grid-template-columns: minmax(max-content, 1fr) repeat(3, auto);
+  grid-template-columns: minmax(max-content, 1fr) repeat(2, auto);
   align-items: center;
+  gap: 0.5rem;
   padding-block-start: calc(
     clamp(2rem, 6svh, 3.75rem) +
     env(safe-area-inset-top, 0px)
@@ -317,6 +318,15 @@
 .header-links a {
   inline-size: 1.75rem;
   block-size: 2rem;
+}
+
+.header-contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  min-inline-size: 0;
 }
 
 .site-wordmark {
@@ -463,7 +473,6 @@
   isolation: isolate;
   display: inline-grid;
   inline-size: 6.5rem;
-  margin-inline-start: 0.5rem;
   place-items: center;
   padding-inline: 0;
   background: var(--muted);
@@ -1291,23 +1300,33 @@ a.certificate-item:hover .certificate-arrow {
   opacity: 1;
 }
 
+.viewport-edges {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  pointer-events: none;
+}
+
+@supports (block-size: 100dvh) {
+  .viewport-edges {
+    /* Anchor both effects from the top as mobile browser controls resize. */
+    inset-block-end: auto;
+    block-size: 100dvh;
+  }
+}
+
 .viewport-edge {
   --edge-direction: to bottom;
   --edge-shade: rgb(0 0 0 / 75%);
-  --edge-start: var(--edge-shade);
-  --edge-peak: 0%;
-  position: fixed;
-  z-index: 20;
+  position: absolute;
   inset-inline: 0;
   block-size: 3.5rem;
   background: linear-gradient(
     var(--edge-direction),
-    var(--edge-start),
-    var(--edge-shade) var(--edge-peak),
+    var(--edge-shade),
     rgb(0 0 0 / 20%) 52%,
     transparent
   );
-  pointer-events: none;
 }
 
 .viewport-edge-top {
@@ -1321,15 +1340,6 @@ a.certificate-item:hover .certificate-arrow {
   block-size: 5rem;
 }
 
-@media (any-pointer: coarse), (max-width: 48rem) {
-  /* Fixed layers can end at the browser toolbar rather than the screen edge. */
-  .viewport-edge {
-    --edge-shade: rgb(0 0 0 / 60%);
-    --edge-start: transparent;
-    --edge-peak: 24%;
-  }
-}
-
 @supports (
     (backdrop-filter: blur(1px)) or
     (-webkit-backdrop-filter: blur(1px))
@@ -1341,9 +1351,8 @@ a.certificate-item:hover .certificate-arrow {
   .viewport-edge::before {
     --edge-blur-mask: linear-gradient(
       var(--edge-direction),
-      transparent,
-      black 24%,
-      transparent
+      black,
+      transparent 85%
     );
     position: absolute;
     inset-block: 1px;
@@ -1417,27 +1426,27 @@ a.certificate-item:hover .certificate-arrow {
 
 @media (max-width: 29rem) {
   .site-topbar {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
   }
 
-  .header-resume,
-  .site-topbar > .availability {
-    justify-self: end;
-  }
-
-  .site-topbar > .availability {
-    margin-inline-start: 0;
+  .site-wordmark {
+    margin-inline-end: auto;
   }
 
   .site-wordmark,
-  .header-resume .resume-trigger {
+  .header-contact-actions .resume-trigger {
     min-block-size: 2.75rem;
   }
 
   .header-links a {
     inline-size: clamp(2rem, 11vw, 2.5rem);
     block-size: 2.75rem;
+  }
+
+  .header-contact-actions {
+    flex: 1 1 100%;
   }
 }
 

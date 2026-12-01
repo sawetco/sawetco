@@ -33,7 +33,6 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   colorScheme: "dark",
   themeColor: "#000000",
-  viewportFit: "contain",
 };
 
 const googleTagManagerId = process.env.NEXT_PUBLIC_GTM_ID?.trim();
