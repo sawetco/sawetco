@@ -1300,33 +1300,17 @@ a.certificate-item:hover .certificate-arrow {
   opacity: 1;
 }
 
-.viewport-edges {
-  position: fixed;
-  z-index: 20;
-  inset: 0;
-  pointer-events: none;
-}
-
-@supports (block-size: 100dvh) {
-  .viewport-edges {
-    /* Anchor both effects from the top as mobile browser controls resize. */
-    inset-block-end: auto;
-    block-size: 100dvh;
-  }
-}
-
 .viewport-edge {
   --edge-direction: to bottom;
   --edge-shade: rgb(0 0 0 / 75%);
-  position: absolute;
+  --edge-fade-size: 3.5rem;
+  --edge-safe-area: env(safe-area-inset-top, 0px);
+  position: fixed;
+  z-index: 20;
   inset-inline: 0;
-  block-size: 3.5rem;
-  background: linear-gradient(
-    var(--edge-direction),
-    var(--edge-shade),
-    rgb(0 0 0 / 20%) 52%,
-    transparent
-  );
+  block-size: var(--edge-safe-area);
+  background-color: var(--edge-shade);
+  pointer-events: none;
 }
 
 .viewport-edge-top {
@@ -1336,8 +1320,44 @@ a.certificate-item:hover .certificate-arrow {
 .viewport-edge-bottom {
   --edge-direction: to top;
   --edge-shade: rgb(0 0 0 / 85%);
+  --edge-fade-size: 5rem;
+  --edge-safe-area: env(safe-area-inset-bottom, 0px);
   inset-block-end: 0;
-  block-size: 5rem;
+}
+
+@media (any-pointer: coarse) {
+  .viewport-edge {
+    /* Safari samples each solid edge to tint its browser controls. */
+    --edge-shade: var(--background);
+    block-size: max(0.75rem, var(--edge-safe-area));
+  }
+}
+
+.viewport-edge::before,
+.viewport-edge::after {
+  position: absolute;
+  inset-inline: 0;
+  block-size: var(--edge-fade-size);
+}
+
+.viewport-edge-top::before,
+.viewport-edge-top::after {
+  inset-block-start: 100%;
+}
+
+.viewport-edge-bottom::before,
+.viewport-edge-bottom::after {
+  inset-block-end: 100%;
+}
+
+.viewport-edge::after {
+  background: linear-gradient(
+    var(--edge-direction),
+    var(--edge-shade),
+    rgb(0 0 0 / 20%) 52%,
+    transparent
+  );
+  content: "";
 }
 
 @supports (
@@ -1354,9 +1374,6 @@ a.certificate-item:hover .certificate-arrow {
       black,
       transparent 85%
     );
-    position: absolute;
-    inset-block: 1px;
-    inset-inline: 0;
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
     -webkit-mask-image: var(--edge-blur-mask);

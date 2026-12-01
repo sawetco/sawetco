@@ -18,7 +18,7 @@ export default function PortfolioLayout({ children }: { children: ReactNode }) {
       {children}
       <div aria-hidden="true" className="portfolio-glow" data-enter="opening" />
       <a
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-md focus:bg-background focus:px-4 focus:py-3"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-[max(0.75rem,env(safe-area-inset-top))] focus:left-[max(0.75rem,env(safe-area-inset-left))] focus:z-[60] focus:rounded-md focus:bg-background focus:px-4 focus:py-3"
         href="#icerik"
       >
         İçeriğe atla
@@ -91,10 +91,8 @@ export default function PortfolioLayout({ children }: { children: ReactNode }) {
       >
         <FooterField />
       </footer>
-      <div aria-hidden="true" className="viewport-edges">
-        <div className="viewport-edge viewport-edge-top" />
-        <div className="viewport-edge viewport-edge-bottom" />
-      </div>
+      <div aria-hidden="true" className="viewport-edge viewport-edge-top" />
+      <div aria-hidden="true" className="viewport-edge viewport-edge-bottom" />
     </div>
   );
 }
