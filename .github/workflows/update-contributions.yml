@@ -73,8 +73,10 @@ jobs:
           git commit -m 'chore: update contributions and readme stats'
           remote="$(git ls-remote origin "refs/heads/$branch" | cut -f1)"
           git push --force-with-lease="refs/heads/$branch:$remote" origin "HEAD:refs/heads/$branch"
-          if ! gh pr view "$branch" --json number >/dev/null 2>&1; then
-            gh pr create --head "$branch" --base main --title 'chore: update contributions and readme stats' --body 'Generated contribution assets. Merged automatically only after source and security checks pass.'
+          # The branch is reused after a merge. Select only an open pull request.
+          pr="$(gh pr list --head "$branch" --base main --state open --limit 1 --json url --jq '.[0].url // empty')"
+          if [ -z "$pr" ]; then
+            pr="$(gh pr create --head "$branch" --base main --title 'chore: update contributions and readme stats' --body 'Generated contribution assets. Merged automatically only after source and security checks pass.')"
           fi
           gh label create automation:contributions --color 1d76db --force
-          gh pr edit "$branch" --add-label automation:contributions
+          gh pr edit "$pr" --add-label automation:contributions
