@@ -1325,14 +1325,6 @@ a.certificate-item:hover .certificate-arrow {
   inset-block-end: 0;
 }
 
-@media (any-pointer: coarse) {
-  .viewport-edge {
-    /* Safari samples each solid edge to tint its browser controls. */
-    --edge-shade: var(--background);
-    block-size: max(0.75rem, var(--edge-safe-area));
-  }
-}
-
 .viewport-edge::before,
 .viewport-edge::after {
   position: absolute;
@@ -1382,6 +1374,70 @@ a.certificate-item:hover .certificate-arrow {
   }
 }
 
+@media screen and (any-pointer: coarse) and (display-mode: browser) {
+  /* Older iOS tabs supply their own blur underneath the browser controls. */
+  @supports (-webkit-touch-callout: none) {
+    .viewport-edges {
+      display: none;
+    }
+  }
+
+  @supports (animation-timeline: scroll(root block)) and
+    (animation-range-end: 100cqh) {
+    /* Safari clips fixed layers at its controls, but paints scrolling page
+       content behind them. Keep both fades in that same document layer. */
+    .viewport-edges {
+      position: absolute;
+      z-index: 20;
+      inset: 0;
+      display: block;
+      overflow: clip;
+      container-type: size;
+      pointer-events: none;
+    }
+
+    .viewport-edge {
+      --edge-shade: var(--background);
+      --edge-fade-size: calc(var(--edge-outset) + var(--edge-inside));
+      position: absolute;
+      inset-block: auto;
+      /* Only the narrow gradient is blurred. The solid color continues
+         beyond it even when the toolbar exposes more of the document. */
+      block-size: 100lvh;
+      animation: follow-page-scroll linear both;
+      animation-timeline: scroll(root block);
+      /* Equal travel and range keep one CSS pixel of movement per scrolled
+         pixel, independently of the changing height of Safari's toolbar. */
+      animation-range: 0px 100cqh;
+    }
+
+    .viewport-edge-top {
+      --edge-outset: max(3rem, env(safe-area-inset-top, 0px));
+      --edge-inside: 2.5rem;
+      inset-block-end: calc(100% + var(--edge-outset));
+    }
+
+    .viewport-edge-bottom {
+      --edge-outset: max(
+        3.5rem,
+        env(safe-area-inset-bottom, 0px),
+        calc(100lvh - 100dvh)
+      );
+      --edge-inside: 3rem;
+      inset-block-start: calc(100dvh + var(--edge-outset));
+    }
+  }
+}
+
+@keyframes follow-page-scroll {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100cqh);
+  }
+}
+
 @media (any-hover: hover) and (any-pointer: fine) {
   html,
   body,
@@ -1400,6 +1456,10 @@ a.certificate-item:hover .certificate-arrow {
   z-index: 100;
   inset: 0;
   pointer-events: none;
+}
+
+.cursor-feedback:empty {
+  display: none;
 }
 
 .cursor-burst {
