@@ -301,8 +301,9 @@
 
 .site-topbar {
   display: grid;
-  grid-template-columns: minmax(max-content, 1fr) repeat(3, auto);
+  grid-template-columns: minmax(max-content, 1fr) repeat(2, auto);
   align-items: center;
+  gap: 0.5rem;
   padding-block-start: calc(
     clamp(2rem, 6svh, 3.75rem) +
     env(safe-area-inset-top, 0px)
@@ -317,6 +318,15 @@
 .header-links a {
   inline-size: 1.75rem;
   block-size: 2rem;
+}
+
+.header-contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  min-inline-size: 0;
 }
 
 .site-wordmark {
@@ -463,7 +473,6 @@
   isolation: isolate;
   display: inline-grid;
   inline-size: 6.5rem;
-  margin-inline-start: 0.5rem;
   place-items: center;
   padding-inline: 0;
   background: var(--muted);
@@ -1294,19 +1303,13 @@ a.certificate-item:hover .certificate-arrow {
 .viewport-edge {
   --edge-direction: to bottom;
   --edge-shade: rgb(0 0 0 / 75%);
-  --edge-start: var(--edge-shade);
-  --edge-peak: 0%;
+  --edge-fade-size: 3.5rem;
+  --edge-safe-area: env(safe-area-inset-top, 0px);
   position: fixed;
   z-index: 20;
   inset-inline: 0;
-  block-size: 3.5rem;
-  background: linear-gradient(
-    var(--edge-direction),
-    var(--edge-start),
-    var(--edge-shade) var(--edge-peak),
-    rgb(0 0 0 / 20%) 52%,
-    transparent
-  );
+  block-size: var(--edge-safe-area);
+  background-color: var(--edge-shade);
   pointer-events: none;
 }
 
@@ -1317,17 +1320,36 @@ a.certificate-item:hover .certificate-arrow {
 .viewport-edge-bottom {
   --edge-direction: to top;
   --edge-shade: rgb(0 0 0 / 85%);
+  --edge-fade-size: 5rem;
+  --edge-safe-area: env(safe-area-inset-bottom, 0px);
   inset-block-end: 0;
-  block-size: 5rem;
 }
 
-@media (any-pointer: coarse), (max-width: 48rem) {
-  /* Fixed layers can end at the browser toolbar rather than the screen edge. */
-  .viewport-edge {
-    --edge-shade: rgb(0 0 0 / 60%);
-    --edge-start: transparent;
-    --edge-peak: 24%;
-  }
+.viewport-edge::before,
+.viewport-edge::after {
+  position: absolute;
+  inset-inline: 0;
+  block-size: var(--edge-fade-size);
+}
+
+.viewport-edge-top::before,
+.viewport-edge-top::after {
+  inset-block-start: 100%;
+}
+
+.viewport-edge-bottom::before,
+.viewport-edge-bottom::after {
+  inset-block-end: 100%;
+}
+
+.viewport-edge::after {
+  background: linear-gradient(
+    var(--edge-direction),
+    var(--edge-shade),
+    rgb(0 0 0 / 20%) 52%,
+    transparent
+  );
+  content: "";
 }
 
 @supports (
@@ -1341,18 +1363,78 @@ a.certificate-item:hover .certificate-arrow {
   .viewport-edge::before {
     --edge-blur-mask: linear-gradient(
       var(--edge-direction),
-      transparent,
-      black 24%,
-      transparent
+      black,
+      transparent 85%
     );
-    position: absolute;
-    inset-block: 1px;
-    inset-inline: 0;
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
     -webkit-mask-image: var(--edge-blur-mask);
     mask-image: var(--edge-blur-mask);
     content: "";
+  }
+}
+
+@media screen and (any-pointer: coarse) and (display-mode: browser) {
+  /* Older iOS tabs supply their own blur underneath the browser controls. */
+  @supports (-webkit-touch-callout: none) {
+    .viewport-edges {
+      display: none;
+    }
+  }
+
+  @supports (animation-timeline: scroll(root block)) and
+    (animation-range-end: 100cqh) {
+    /* Safari clips fixed layers at its controls, but paints scrolling page
+       content behind them. Keep both fades in that same document layer. */
+    .viewport-edges {
+      position: absolute;
+      z-index: 20;
+      inset: 0;
+      display: block;
+      overflow: clip;
+      container-type: size;
+      pointer-events: none;
+    }
+
+    .viewport-edge {
+      --edge-shade: var(--background);
+      --edge-fade-size: calc(var(--edge-outset) + var(--edge-inside));
+      position: absolute;
+      inset-block: auto;
+      /* Only the narrow gradient is blurred. The solid color continues
+         beyond it even when the toolbar exposes more of the document. */
+      block-size: 100lvh;
+      animation: follow-page-scroll linear both;
+      animation-timeline: scroll(root block);
+      /* Equal travel and range keep one CSS pixel of movement per scrolled
+         pixel, independently of the changing height of Safari's toolbar. */
+      animation-range: 0px 100cqh;
+    }
+
+    .viewport-edge-top {
+      --edge-outset: max(3rem, env(safe-area-inset-top, 0px));
+      --edge-inside: 2.5rem;
+      inset-block-end: calc(100% + var(--edge-outset));
+    }
+
+    .viewport-edge-bottom {
+      --edge-outset: max(
+        3.5rem,
+        env(safe-area-inset-bottom, 0px),
+        calc(100lvh - 100dvh)
+      );
+      --edge-inside: 3rem;
+      inset-block-start: calc(100dvh + var(--edge-outset));
+    }
+  }
+}
+
+@keyframes follow-page-scroll {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100cqh);
   }
 }
 
@@ -1374,6 +1456,10 @@ a.certificate-item:hover .certificate-arrow {
   z-index: 100;
   inset: 0;
   pointer-events: none;
+}
+
+.cursor-feedback:empty {
+  display: none;
 }
 
 .cursor-burst {
@@ -1417,27 +1503,27 @@ a.certificate-item:hover .certificate-arrow {
 
 @media (max-width: 29rem) {
   .site-topbar {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
   }
 
-  .header-resume,
-  .site-topbar > .availability {
-    justify-self: end;
-  }
-
-  .site-topbar > .availability {
-    margin-inline-start: 0;
+  .site-wordmark {
+    margin-inline-end: auto;
   }
 
   .site-wordmark,
-  .header-resume .resume-trigger {
+  .header-contact-actions .resume-trigger {
     min-block-size: 2.75rem;
   }
 
   .header-links a {
     inline-size: clamp(2rem, 11vw, 2.5rem);
     block-size: 2.75rem;
+  }
+
+  .header-contact-actions {
+    flex: 1 1 100%;
   }
 }
 

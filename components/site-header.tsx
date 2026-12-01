@@ -11,34 +11,32 @@ export function SiteHeader() {
   return (
     <header className="portfolio-width site-topbar">
       <SiteWordmark />
-
-      <div className="header-resume" data-enter="intro">
+      <HeaderLinks />
+      <div className="header-contact-actions" data-enter="intro">
         <ResumeViewer>
           <ResumeDocument embedded />
         </ResumeViewer>
-      </div>
-      <HeaderLinks />
-      <a
-        className={cn(
-          buttonVariants({ size: "sm", variant: "link" }),
-          "availability h-7.5 rounded-full border-border text-[11px]",
-        )}
-        data-enter="intro"
-        href={siteConfig.calUrl}
-        rel="noreferrer"
-        target="_blank"
-      >
-        <span className="sr-only">Tanışalım mı? Görüşme planla</span>
-        <span aria-hidden="true" className="availability-viewport">
-          <span className="availability-track">
-            <span className="availability-label">Tanışalım mı?</span>
-            <span className="availability-action">
-              Görüşme planla
-              <ArrowUpRight className="size-3" />
+        <a
+          className={cn(
+            buttonVariants({ size: "sm", variant: "link" }),
+            "availability h-7.5 rounded-full border-border text-[11px]",
+          )}
+          href={siteConfig.calUrl}
+          rel="noreferrer"
+          target="_blank"
+        >
+          <span className="sr-only">Tanışalım mı? Görüşme planla</span>
+          <span aria-hidden="true" className="availability-viewport">
+            <span className="availability-track">
+              <span className="availability-label">Tanışalım mı?</span>
+              <span className="availability-action">
+                Görüşme planla
+                <ArrowUpRight className="size-3" />
+              </span>
             </span>
           </span>
-        </span>
-      </a>
+        </a>
+      </div>
     </header>
   );
 }
