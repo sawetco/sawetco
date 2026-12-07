@@ -410,7 +410,7 @@ export const education: readonly TimelineEntry[] = [
     logo: "/education/anadolu.webp",
     organization: "Anadolu Üniversitesi",
     role: "Yönetim Bilişim Sistemleri",
-    period: "Eylül 2024 – Günümüz",
+    period: "Ekim 2026 – Günümüz",
     description:
       "Veri tabanları, sistem analizi ve işletme analitiği üzerine eğitim alıyorum. Bilgi sistemlerinin kurumların iş süreçlerini nasıl desteklediğine odaklanıyorum.",
     resumeDescription: "Veri tabanları, sistem analizi ve işletme analitiği.",
