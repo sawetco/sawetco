@@ -20,13 +20,13 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
-    "@next/third-parties": "16.5.0",
+    "@next/third-parties": "16.5.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "embla-carousel-auto-scroll": "8.6.0",
     "embla-carousel-react": "^8.6.0",
-    "lucide-react": "^1.87.0",
-    "next": "16.5.0",
+    "lucide-react": "^1.89.0",
+    "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "tailwind-merge": "^3.7.3",
@@ -41,7 +41,7 @@
     "@types/react-dom": "19.3.0",
     "@types/three": "^0.187.0",
     "babel-plugin-react-compiler": "1.0.0",
-    "shadcn": "4.24.0",
+    "shadcn": "4.24.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2"
   }
