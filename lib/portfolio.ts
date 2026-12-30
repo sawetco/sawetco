@@ -34,6 +34,11 @@ import rdrTraderEventImage from "@/public/projects/rdronline/04-trader-bonuslari
 import rdrImage from "@/public/projects/rdronline.webp";
 import teacherMEnglishImage from "@/public/projects/teacherm/02-ingilizce-ana-sayfa.webp";
 import teacherMImage from "@/public/projects/teacherm.webp";
+import usakNewsArticleImage from "@/public/projects/usak-news/02-haber-detayi.webp";
+import usakNewsAgendaImage from "@/public/projects/usak-news/03-gundem.webp";
+import usakNewsMobileImage from "@/public/projects/usak-news/04-mobil-akis.webp";
+import usakNewsMobileArticleImage from "@/public/projects/usak-news/05-mobil-haber-detayi.webp";
+import usakNewsImage from "@/public/projects/usak-news.webp";
 
 export type ProjectMedia = { src: StaticImageData; alt: string };
 
@@ -284,6 +289,35 @@ export const projects: readonly PortfolioProject[] = [
       {
         src: minikMucitlerPreviewImage,
         alt: "Minik Mucitler’de L sesini tanıma çalışma kağıdının PDF önizlemesi",
+      },
+    ],
+  },
+  {
+    id: "usak-news",
+    name: "usak.news",
+    domain: "usak.news",
+    href: "https://usak.news",
+    category: "Haber ve Medya",
+    year: "2026",
+    detail: [
+      "Uşak’a özel, yapay zekâ destekli ve otomatik çalışan yerel haber platformu.",
+      "Şehirdeki gelişmeleri sade, hızlı ve modern bir haber akışında bir araya getirmek için geliştirdim. Kategori filtrelerini, haber okuma deneyimini ve mobil arayüzü buna göre tasarladım.",
+      "Next.js, TypeScript ve Sanity ile geliştirdiğim platformda kaynak tarama, haber hazırlama, görsel seçimi, yayınlama ve arşivleme süreçlerini otomatikleştirdim. Her haberde kaynak bilgisi ve güncelleme geçmişi korunuyor.",
+    ],
+    images: [
+      { src: usakNewsImage, alt: "usak.news masaüstü ana haber akışı" },
+      {
+        src: usakNewsArticleImage,
+        alt: "usak.news masaüstü haber detayı",
+      },
+      {
+        src: usakNewsAgendaImage,
+        alt: "usak.news masaüstü Gündem kategorisi",
+      },
+      { src: usakNewsMobileImage, alt: "usak.news mobil haber akışı" },
+      {
+        src: usakNewsMobileArticleImage,
+        alt: "usak.news mobil haber detayı",
       },
     ],
   },
