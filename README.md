@@ -37,7 +37,7 @@
   <img src="https://cdn.simpleicons.org/mysql/737373/C4C4C4" width="25" height="25" alt="MySQL" title="MySQL" />
 </p>
 
-<sub>projeler / <a href="https://esme.bel.tr">esme.bel.tr</a> · <a href="https://calculatr.app">calculatr.app</a> · <a href="https://rdronline.tr">rdronline.tr</a> · <a href="https://gtaonline.tr">gtaonline.tr</a> · <a href="https://wordpress.org/plugins/paper-to-quiz/">paper to quiz</a></sub>
+<sub>projeler / <a href="https://esme.bel.tr">esme.bel.tr</a> · <a href="https://calculatr.app">calculatr.app</a> · <a href="https://rdronline.tr">rdronline.tr</a> · <a href="https://gtaonline.tr">gtaonline.tr</a> · <a href="https://wordpress.org/plugins/paper-to-quiz/">paper to quiz</a> · <a href="https://usak.news">usak.news</a></sub>
 
 ### github / istatistikler
 
